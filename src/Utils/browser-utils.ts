@@ -10,6 +10,7 @@ const PLATFORM_MAP = {
 	freebsd: 'FreeBSD',
 	openbsd: 'OpenBSD',
 	sunos: 'Solaris',
+	ios: 'iOS',
 	linux: undefined,
 	haiku: undefined,
 	cygwin: undefined,
@@ -21,7 +22,9 @@ export const Browsers: BrowsersMap = {
 	macOS: browser => ['Mac OS', browser, '14.4.1'],
 	baileys: browser => ['Baileys', browser, '6.5.0'],
 	windows: browser => ['Windows', browser, '10.0.22631'],
-	android: browser => [browser, 'Android', ''],
+	android: browser => ['Android', 'Chrome', '14.0.0'],
+	ios: browser => ['iOS', 'Safari', '18.2'],
+	custom: (platform, browser, version) => [platform, browser, version],
 	/** The appropriate browser based on your OS & release */
 	appropriate: browser => [PLATFORM_MAP[platform()] || 'Ubuntu', browser, release()]
 }
